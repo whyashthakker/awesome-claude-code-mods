@@ -21,9 +21,9 @@ Use Claude Code **2.1.287+**. [Anthropic's current documentation](https://code.c
 | Play Doom deathmatch while waiting | [Intermission](https://github.com/jarrodwatts/intermission) | macOS 15+, Ghostty/kitty, game download and shared-server connection |
 | Play Doom locally inside a pane | [claude-doom](https://github.com/ChaseWNorton/claude-doom) | Apple Silicon alpha; pinned older Claude runtime and native engine |
 | See usage windows and prompt-cache state above the prompt | [cadence](https://github.com/MoebiuS451/cadence) | Estimates from Claude Code's own usage data; optional Windows app behind its Burn button |
-| Put the Earth seen from orbit behind the Desktop app | [blue-marble](https://github.com/MoebiuS451/blue-marble) | Desktop app with a GPU that plays theme shaders; still map otherwise |
-| Put a lensed black hole behind the Desktop app | [event-horizon](https://github.com/MoebiuS451/event-horizon) | Desktop app with a GPU that plays theme shaders; still picture otherwise |
-| Theme the Desktop app with animated digital rain | [matrix-rain](https://github.com/MoebiuS451/matrix-rain) | Desktop app; lighter SVG rain under Reduce Motion or on a weak GPU |
+| Put the Earth seen from orbit behind the Desktop app | [blue-marble](https://github.com/MoebiuS451/claude-desktop-blue-marble) | Desktop app with a GPU that plays theme shaders; still map otherwise |
+| Put a lensed black hole behind the Desktop app | [event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) | Desktop app with a GPU that plays theme shaders; still picture otherwise |
+| Theme the Desktop app with animated digital rain | [matrix-rain](https://github.com/MoebiuS451/claude-desktop-matrix-rain) | Desktop app; lighter SVG rain under Reduce Motion or on a weak GPU |
 
 ### [Claude Image View](https://github.com/jarrodwatts/claude-image-view) · jarrodwatts
 
@@ -195,34 +195,34 @@ A band above the prompt shows how much of the 7-day and 5-hour usage is left and
 
 Usage comes from Claude Code itself (`session.usage()`, `session.measure`); the author documents no token read and no network call. Cache warmth assumes a 60-minute lifetime and costs come from a fixed price table: both are estimates. The **Burn** button opens the separate Agent Burn Windows app and is the only time the mod runs a program (PowerShell); set `burnButton` to `false` to hide it. **MIT.**
 
-### [blue-marble](https://github.com/MoebiuS451/blue-marble) · MoebiuS451
+### [blue-marble](https://github.com/MoebiuS451/claude-desktop-blue-marble) · MoebiuS451
 
 Puts the Earth seen from orbit behind the Desktop app, traced on the GPU: atmosphere at the limb, sun glint, two cloud layers, aurora, the Moon and a sunrise, in six slow camera sequences. The pointer drags a thunderstorm through the clouds; a click winds up a cyclone. An orbit ring shows context use against a relaunch threshold, and the planet freezes when the prompt cache has gone cold.
 
 ```text
-/plugin marketplace add MoebiuS451/blue-marble
+/plugin marketplace add MoebiuS451/claude-desktop-blue-marble
 /plugin install blue-marble@blue-marble
 ```
 
 Requires 2.1.275+ and a GPU that plays theme shaders (about 9 ms a frame on a fast GPU); under Reduce Motion or on a weak GPU the app shows a still world map. The author documents no network access and no process; the only file access is the last-modified time of the thread's own transcript, and the only state is each thread's last request time in the mod's store. Disable other backdrop mods first. **MIT.**
 
-### [event-horizon](https://github.com/MoebiuS451/event-horizon) · MoebiuS451
+### [event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) · MoebiuS451
 
 Puts a supermassive black hole behind the Desktop app. Light rays are traced through Schwarzschild spacetime on the GPU: an accretion disk lensed into its double arch, a photon ring and lensed stars, in five views (equatorial, inclined, polar, grazing, eclipse). The pointer slows time around it; a click feeds it a stream of matter. Light mode shows a photographic negative, and the scene is redshifted when the prompt cache has gone cold.
 
 ```text
-/plugin marketplace add MoebiuS451/event-horizon
+/plugin marketplace add MoebiuS451/claude-desktop-event-horizon
 /plugin install event-horizon@event-horizon
 ```
 
 Requires 2.1.275+ and a GPU that plays theme shaders (measured 1.4-1.6 ms a frame at 720p on an RTX 2080); otherwise a still SVG. The author documents no network access, no `eval` and no process; the only file access is the last-modified time of the thread's own transcript. Disable other backdrop mods first. **MIT.**
 
-### [matrix-rain](https://github.com/MoebiuS451/matrix-rain) · MoebiuS451
+### [matrix-rain](https://github.com/MoebiuS451/claude-desktop-matrix-rain) · MoebiuS451
 
 A phosphor-green theme, dark or light, with digital rain behind the Desktop app: a fixed glyph grid with white heads and fading trails, columns that part under the pointer and a ripple on each click, plus a context gauge.
 
 ```text
-/plugin marketplace add MoebiuS451/matrix-rain
+/plugin marketplace add MoebiuS451/claude-desktop-matrix-rain
 /plugin install matrix-rain@matrix-rain
 ```
 
