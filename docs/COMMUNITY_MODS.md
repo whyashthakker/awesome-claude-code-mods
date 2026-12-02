@@ -1,6 +1,6 @@
 ## Community mods
 
-14 independently published mods, checked against author documentation on **October 3, 2026**. Install these from their authors' marketplaces. The descriptions and commands below are documentation reviews; we have not installed, run, or security-audited these projects. The collection's 70 bundled plugins and their test results are separate.
+19 independently published mods. Fourteen were checked against author documentation on **October 3, 2026**; the last five (usage-cadence, desktop-blue-marble, desktop-event-horizon, desktop-matrix-rain, desktop-fourfiveone) were listed by their author on **November 30 and December 1, 2026**. Install these from their authors' marketplaces. The descriptions and commands below are documentation reviews; we have not installed, run, or security-audited these projects. The collection's 70 bundled plugins and their test results are separate.
 
 Use Claude Code **2.1.287+**. [Anthropic's current documentation](https://code.claude.com/docs/en/plugins/mods/overview#turn-mods-on-or-off) says mods are enabled by default and the old `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS` flag is ignored. Entries marked **early-access documentation** describe older builds; their compatibility with the current API remains unverified. Run `/reload-plugins` after installing into an open session.
 
@@ -20,6 +20,11 @@ Use Claude Code **2.1.287+**. [Anthropic's current documentation](https://code.c
 | Use waiting time for a breathing animation | [Mindful Claude](https://github.com/halluton/Mindful-Claude) | Configurable breathing band while a turn runs |
 | Play Doom deathmatch while waiting | [Intermission](https://github.com/jarrodwatts/intermission) | macOS 15+, Ghostty/kitty, game download and shared-server connection |
 | Play Doom locally inside a pane | [claude-doom](https://github.com/ChaseWNorton/claude-doom) | Apple Silicon alpha; pinned older Claude runtime and native engine |
+| See usage windows and prompt-cache state above the prompt | [usage-cadence](https://github.com/MoebiuS451/claude-usage-cadence) | Estimates from Claude Code's own usage data; optional Windows app behind its Burn button |
+| Put the Earth seen from orbit behind the Desktop app | [desktop-blue-marble](https://github.com/MoebiuS451/claude-desktop-blue-marble) | Desktop app with a GPU that plays theme shaders; still map otherwise |
+| Put a lensed black hole behind the Desktop app | [desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) | Desktop app with a GPU that plays theme shaders; still picture otherwise |
+| Theme the Desktop app with animated digital rain | [desktop-matrix-rain](https://github.com/MoebiuS451/claude-desktop-matrix-rain) | Desktop app; lighter SVG rain under Reduce Motion or on a weak GPU |
+| Put a fire after Fahrenheit 451 along the bottom of the Desktop app | [desktop-fourfiveone](https://github.com/MoebiuS451/claude-desktop-fourfiveone) | Desktop app with a GPU that plays theme shaders; still picture otherwise |
 
 ### [Claude Image View](https://github.com/jarrodwatts/claude-image-view) · jarrodwatts
 
@@ -180,6 +185,61 @@ Runs the original Doom engine with Freedoom game data in a local `/doom` pane. P
 
 The author tests on **Claude Code 2.1.278** with early-access and fullscreen-rendering flags. Its release launcher, `bash scripts/play.sh`, checks the included engine and uses or installs that pinned runtime. Compatibility with 2.1.287+ is unverified. Requires true color and mouse reporting; the recommended terminal is at least 110 columns × 50 rows. A local Node bridge starts the native engine. The alpha has no audio and discards saves/settings on close. **Mod/engine: GPL-2.0-or-later; Freedoom data: permissive BSD license.**
 
+### [usage-cadence](https://github.com/MoebiuS451/claude-usage-cadence) · MoebiuS451
+
+A band above the prompt shows how much of the 7-day and 5-hour usage is left and when each window resets, whether the prompt cache is warm or cold, and what the next message would cost to re-cache. Two looks: one that follows the current Claude theme, and Ribbon's original band. A fork of [Ribbon](https://github.com/robonuggets/ribbon).
+
+```text
+/plugin marketplace add MoebiuS451/claude-plugins
+/plugin install usage-cadence@moebius451
+```
+
+Usage comes from Claude Code itself (`session.usage()`, `session.measure`); the author documents no token read and no network call. Cache warmth assumes a 60-minute lifetime and costs come from a fixed price table: both are estimates. The **Burn** button opens the separate Agent Burn Windows app and is the only time the mod runs a program (PowerShell); set `burnButton` to `false` to hide it. **MIT.**
+
+### [desktop-blue-marble](https://github.com/MoebiuS451/claude-desktop-blue-marble) · MoebiuS451
+
+Puts the Earth seen from orbit behind the Desktop app, traced on the GPU: atmosphere at the limb, sun glint, two cloud layers, aurora, the Moon and a sunrise, in six slow camera sequences. The pointer drags a thunderstorm through the clouds; a click winds up a cyclone. An orbit ring shows context use against a relaunch threshold, and the planet freezes when the prompt cache has gone cold.
+
+```text
+/plugin marketplace add MoebiuS451/claude-plugins
+/plugin install desktop-blue-marble@moebius451
+```
+
+Requires 2.1.275+ and a GPU that plays theme shaders (about 9 ms a frame on a fast GPU); under Reduce Motion or on a weak GPU the app shows a still world map. The author documents no network access and no process; the only file access is the last-modified time of the thread's own transcript, and the only state is each thread's last request time in the mod's store. Disable other backdrop mods first. **MIT.**
+
+### [desktop-event-horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon) · MoebiuS451
+
+Puts a supermassive black hole behind the Desktop app. Light rays are traced through Schwarzschild spacetime on the GPU: an accretion disk lensed into its double arch, a photon ring and lensed stars, in five views (equatorial, inclined, polar, grazing, eclipse). The pointer slows time around it; a click feeds it a stream of matter. Light mode shows a photographic negative, and the scene is redshifted when the prompt cache has gone cold.
+
+```text
+/plugin marketplace add MoebiuS451/claude-plugins
+/plugin install desktop-event-horizon@moebius451
+```
+
+Requires 2.1.275+ and a GPU that plays theme shaders (measured 1.4-1.6 ms a frame at 720p on an RTX 2080); otherwise a still SVG. The author documents no network access, no `eval` and no process; the only file access is the last-modified time of the thread's own transcript. Disable other backdrop mods first. **MIT.**
+
+### [desktop-matrix-rain](https://github.com/MoebiuS451/claude-desktop-matrix-rain) · MoebiuS451
+
+A phosphor-green theme, dark or light, with digital rain behind the Desktop app: a fixed glyph grid with white heads and fading trails, columns that part under the pointer and a ripple on each click, plus a context gauge.
+
+```text
+/plugin marketplace add MoebiuS451/claude-plugins
+/plugin install desktop-matrix-rain@moebius451
+```
+
+The rain runs on the GPU; under Reduce Motion or on a weak GPU a lighter SVG version takes over. Terminal and editor extensions draw no theme. The author documents no file written, no program run and nothing sent over the network; it reads only the last-modified time of the thread's own transcript. **MIT.**
+
+### [desktop-fourfiveone](https://github.com/MoebiuS451/claude-desktop-fourfiveone) · MoebiuS451
+
+Puts a fire after Fahrenheit 451 along the bottom of the Desktop app: a fluid simulated on the GPU every frame, black-body flames in high dynamic range, rising embers, smoke and heat haze, over a blue-black night or a page scorched along its edge. The pointer fans the flames; a click drops a book page that burns in the fire. The context gauge is a heat halo, a burn front and a reading of the context in thousands of tokens shown as degrees Fahrenheit.
+
+```text
+/plugin marketplace add MoebiuS451/claude-plugins
+/plugin install desktop-fourfiveone@moebius451
+```
+
+Requires a GPU that plays theme shaders; under Reduce Motion or on a weak GPU the app shows a still picture. The author documents no network call, no process and no file written; the only file access is the last-modified time of the thread's own transcript, and the only state is each thread's last request time and the settings chosen with `/desktop-fourfiveone` in the mod's store. Disable other backdrop mods first. **MIT.**
+
 ## Built-in option: You should know
 
 [Anthropic documents `cc-plugin-you-should-know`](https://code.claude.com/docs/en/plugins/mods/overview#mods-built-into-claude-code) as a side agent that observes longer-running work and puts potentially overlooked information above the prompt. It is disabled by default and may depend on organization availability. Check `/plugin` → Installed → Show disabled, then enable it if present:
@@ -188,4 +248,4 @@ The author tests on **Claude Code 2.1.278** with early-access and fullscreen-ren
 /plugin enable cc-plugin-you-should-know@builtin
 ```
 
-This is an Anthropic built-in, separate from the 14 external community projects and the 70 plugins bundled here. We have not enabled or measured its model usage or runtime behavior.
+This is an Anthropic built-in, separate from the 19 external community projects and the 70 plugins bundled here. We have not enabled or measured its model usage or runtime behavior.
