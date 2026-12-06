@@ -339,6 +339,17 @@ Runs the original Doom engine with Freedoom game data in a local `/doom` pane. P
 
 The author tests on **Claude Code 2.1.278** with early-access and fullscreen-rendering flags. Its release launcher, `bash scripts/play.sh`, checks the included engine and uses or installs that pinned runtime. Compatibility with 2.1.287+ is unverified. Requires true color and mouse reporting; the recommended terminal is at least 110 columns × 50 rows. A local Node bridge starts the native engine. The alpha has no audio and discards saves/settings on close. **Mod/engine: GPL-2.0-or-later; Freedoom data: permissive BSD license.**
 
+### [kling-ai](https://github.com/klingai-tech/claude-plugin) · klingai-tech
+
+First-party Claude Code plugin (`v1.4.0`) that bundles four image, video, storyboard, and Omni-Ref consistency skills with an OAuth 2.1 Streamable HTTP MCP connection (`https://kling.ai/mcp/plugin`) to Kling AI's Global service (`KLING AI Pte Ltd`). Documentation reviewed **2026-12-06** against [`.claude-plugin/plugin.json`](https://github.com/klingai-tech/claude-plugin/blob/main/.claude-plugin/plugin.json) and the [official MCP setup guide](https://kling.ai/app/mcp/guide); end-to-end paid media rendering was not executed inside this catalogue repository.
+
+```text
+/plugin marketplace add klingai-tech/claude-plugin
+/plugin install kling-ai@klingai-tech
+```
+
+Requires **Claude Code with Streamable HTTP OAuth MCP support** and a **Global Kling AI account** (`kling.ai`; China-region accounts use the separate `klingai-tech/claude-plugin-cn` plugin and `klingai.com` credits). Exposes 12 read-only discovery/polling tools (`who_am_i`, `query_membership_and_credits`, `element_list`, `query_tasks`, etc.) and 7 credit-spending asynchronous generation tools (`text_to_image`, `image_to_image`, `text_to_video`, `image_to_video`, `omni_ref_video`, `motion_control`, `element_create`). Prompts, uploaded reference files, and OAuth tokens are sent to `kling.ai`. **Plugin & skills: MIT; remote generation service: proprietary, credit-billed.**
+
 ## Built-in option: You should know
 
 [Anthropic documents `cc-plugin-you-should-know`](https://code.claude.com/docs/en/plugins/mods/overview#mods-built-into-claude-code) as a side agent that observes longer-running work and puts potentially overlooked information above the prompt. It is disabled by default and may depend on organization availability. Check `/plugin` → Installed → Show disabled, then enable it if present:
@@ -347,7 +358,7 @@ The author tests on **Claude Code 2.1.278** with early-access and fullscreen-ren
 /plugin enable cc-plugin-you-should-know@builtin
 ```
 
-This is an Anthropic built-in, separate from the 14 external community projects and the 70 plugins bundled here. We have not enabled or measured its model usage or runtime behavior.
+This is an Anthropic built-in, separate from the 15 external community projects and the 70 plugins bundled here. We have not enabled or measured its model usage or runtime behavior.
 
 ## How the bundled collection behaves
 
